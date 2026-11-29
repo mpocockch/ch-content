@@ -2518,3 +2518,27 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-11-29 — Review Loop, BLOCKED: Asana connector failed to connect (14th run in a row)
+
+- Did: read the playbook and this ledger. The last Review Loop check was 2026-11-28, and that
+  run was also blocked on Asana. The Asana MCP server failed at session start with the same
+  error (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Four reconnect attempts with backoff also
+  failed. Under §5 this is transient. No Asana reads or writes were made.
+- SharePoint check (M365 worked): a search for NFPA 99 files modified since 11-18 found nothing
+  in the Blog folder, so `NFPA-99-Hospital-Electrical-Testing-Draft.docx`
+  (`01W45A5EQU6QUSGHKWPNAITMYGYTY74N2N`) has no new Word-doc edits.
+- Mail check: no mail from Bill and no mail containing "blog" since 11-28. No reviewer feedback
+  or questions arrived by email.
+- Hero image: `hero.jpg` has been in git since 11-17. Nothing new arrived.
+- Stall alert: not sent through the pipeline. The card is about 12 days past handoff, but §8
+  needs the card's section and comment history, and Asana could not be read. The run's push
+  notification to the routine owner flags the wait instead.
+- Not done: no revision, no SharePoint save, no Asana comment, no email (nothing to hand off).
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). Every Asana-dependent stage has been dark since 11-18. Two
+  Friday drafts (11-20 and 11-27) have been lost. The NFPA 99 draft is still waiting on review.
+- Next run should: retry Asana. If it connects, read the NFPA 99 card's (`1217417678444119`)
+  section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
+  earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
+  docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
