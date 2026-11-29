@@ -2542,3 +2542,23 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-11-29 — Publish, BLOCKED: Asana and Novamira connectors both failed to connect
+
+- Did: read the playbook and this ledger. At session start the Asana MCP server failed
+  (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED), and so did `novamira-chelectric-com` (HTTP 502,
+  same error). Four reconnect attempts each, with backoff, also failed. The registry lists both
+  as `connected: true, enabledInChat: true` but returns no tools. That is a server-side failure,
+  not a toggle. Under §5 this is transient.
+- Not done: Approved Blogs could not be read, so no card was checked. No WordPress
+  live-check, no upload, no publish, no Asana comment, no card move, and no front-matter
+  change. Nothing was published.
+- Repo view only, which does NOT tell us the stage: the posts not yet marked `published` are
+  panel-schedule-compliance, insurance-electrical-testing, nfpa-70e-70b-osha-general-duty-clause
+  and nfpa-99-hospital-electrical-testing. All four have a `hero.jpg` in git. The insurance
+  draft also has a `hero-v2.jpg`, so confirm which hero is meant before publishing it.
+- HUMAN ACTION NEEDED: reconnect the Asana connector (this is the same outage that has blocked
+  Asana since 11-18). Also check `novamira-chelectric-com`: this is the first run to record it
+  failing. In claude.ai connector settings, disconnect and then reconnect each one.
+- Next run should: retry both. If Asana connects, read Approved Blogs (`1216997967900172`).
+  For each blog card, query WordPress for the slug and title before writing anything.
