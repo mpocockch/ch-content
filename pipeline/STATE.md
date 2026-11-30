@@ -2542,3 +2542,27 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-11-30 — Blog: Idea Capture, BLOCKED: Asana connector failed to connect (15th Asana-blocked run in a row)
+
+- Did: read the playbook and checked this ledger for the watermark. The last Idea Capture entry
+  here is 2026-09-21, with watermark `1789480885808` ("Testing after a flood"). Read the Teams
+  `Blog Ideas` channel (M365 worked). There is **one message newer than that watermark**:
+  `1793286577516`, Bill Concannon, 2026-10-29 15:09 UTC, subject "You cannot be following 70E if
+  you aren't following 70B". The body starts "Content idea:" and links
+  safetyandhealthmagazine.com/a-closer-look-at-nfpa-70b/. This is a separate message from the
+  2026-10-01 70E/70B/OSHA GDC card (`1218987294592844`), which was promoted before it was posted.
+  Nothing else has been posted since 09-15.
+- Blocked: Asana. The MCP server failed at session start (HTTP 410 /
+  CLIENT_HTTP_NOT_IMPLEMENTED), and three reconnect attempts also failed. Under §5 this is
+  transient. No Asana reads or writes were made. So this run could not check whether
+  `1793286577516` is already a card (the ledger has no Idea Capture entry since 09-21, so a
+  human may have added it by hand), and did not create one. The Monday research pass was
+  skipped because the §8 queue-depth rule needs the Unapproved Ideas count, which cannot be read.
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). Every Asana-dependent stage has been dark since 11-18. Also,
+  this ledger shows no Idea Capture entries between 09-21 and today. Check that the
+  `Blog: Idea Capture` Routine (`trig_01KcHdSfdZpQpgNDr8CFAGmj`) has been firing and pushing.
+- Next run should: retry Asana. If it connects, search Unapproved/Approved Ideas notes for
+  `1793286577516`. If no card has it, capture it (Source: Bill Concannon, link to the Teams
+  message). If it is Monday, also apply the §8 queue-depth rule.
