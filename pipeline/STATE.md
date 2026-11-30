@@ -2567,3 +2567,26 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-11-30 — Publish, BLOCKED: Asana and Novamira (WordPress) connectors failed to connect
+
+- Did: read the playbook and this ledger. Both connectors this stage depends on failed at
+  session start: Asana with HTTP 410 and `novamira-chelectric-com` with HTTP 502 (both
+  `CLIENT_HTTP_NOT_IMPLEMENTED`). Three reconnect attempts each, with backoff, also failed.
+  Under §5 this is transient. No Asana reads or writes and no WordPress reads or writes were
+  made.
+- Could not read the `Approved Blogs` section (`1216997967900172`), so there is no confirmed
+  list of cards awaiting publish. Nothing was published: the not-already-live check (step 1)
+  could not run without WordPress, and publishing without it risks a double publish.
+- Repo-side view: two drafts are already `status: published` (flood, 10-05; NFPA 70E
+  second-person, 10-05). The other four drafts have no publish status (panel schedule,
+  insurance testing, 70E/70B/OSHA, NFPA 99), and each has a `hero.*` in git. Per the
+  2026-11-30 Review Loop entry, NFPA 99 is still in review, not approved. Whether any of the
+  other three sit in `Approved Blogs` is unknown until Asana can be read.
+- Not done: no publish, no media upload, no Asana description update, no card move, no
+  draft front-matter change.
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings (it has
+  been down since 11-18). Also reconnect or check the `novamira-chelectric-com` connector
+  (502 today) and confirm the chelectric.com WordPress site and Novamira plugin are up.
+- Next run should: retry both. If they connect, list `Approved Blogs`, skip chores, and for
+  each blog card query WordPress by slug and title before doing anything else.
