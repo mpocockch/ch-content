@@ -2592,3 +2592,23 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-01 — Publish, BLOCKED: Asana failed to connect and Novamira needs sign-in
+
+- Did: read the playbook and this ledger. The Asana MCP server failed at session start with
+  the same error as every run since 11-18 (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Four
+  reconnect attempts with backoff also failed. Under §5 this is transient.
+- Novamira (`novamira-chelectric-com`): the reconnect with its stored sign-in was refused,
+  and the server needs a human to sign in again. No WordPress tools were available, so the
+  run could not check whether any post is already live, and it could not upload or publish.
+- The run could not read `Approved Blogs` (`1216997967900172`), so it does not know which
+  cards, if any, are waiting to publish. Nothing was guessed from the repo. Hero images are
+  in git (`hero.jpg`) for every draft folder, so a missing image is not what is blocking.
+- Not done: nothing was published, no media was uploaded, no Asana comment or card move was
+  made, and no draft front matter was changed.
+- HUMAN ACTION NEEDED: (1) reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been dark since 11-18. (2) Sign in again to the
+  novamira-chelectric-com connector in claude.ai connector settings.
+- Next run should: retry both. For each card in Approved Blogs, check WordPress for the slug
+  and title before anything else, because a card in that section does not prove the post is
+  unpublished.
