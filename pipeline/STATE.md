@@ -2622,3 +2622,25 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-02 — Publish, BLOCKED: Asana failed to connect and Novamira needs a new sign-in
+
+- Did: read the playbook and this ledger. This is the first Publish entry since 2026-10-05.
+  The Asana MCP server failed at session start with the same error as the Review Loop runs
+  (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED), and three reconnect attempts with backoff also
+  failed. `novamira-chelectric-com` reconnected with its stored sign-in, was **refused**, and
+  needs a new sign-in. Under §5 both are transient. Nothing can be done in this session.
+- Could not read `Approved Blogs` (`1216997967900172`), so it is unknown whether any card is
+  waiting to publish. Could not query WordPress, so no live-check was possible.
+- Repo view (not a stage signal, per §1.3): two drafts have `status: published`
+  (flood, NFPA 70E second-person). The others have no published status: panel schedule,
+  insurance, 70E/70B/OSHA GDC, and NFPA 99. All six have a `hero.*` file. NFPA 99 was last
+  seen in Waiting Approval.
+- Not done: nothing published, no media uploaded, no card moved, no Asana comment, no
+  front-matter changes.
+- HUMAN ACTION NEEDED: (1) reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been dark since 11-18. (2) sign in again to the
+  `novamira-chelectric-com` connector in claude.ai connector settings. Publish cannot run
+  without both connectors.
+- Next run should: retry both connectors. If they connect, list `Approved Blogs`. For each
+  blog card, query WordPress by slug and title before writing anything.
