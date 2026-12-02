@@ -2592,3 +2592,23 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-02 — Blog: Idea Capture, BLOCKED: Asana connector failed to connect
+
+- Did: read the playbook. Read the Teams `Blog Ideas` channel (M365 worked). The newest post
+  is `1793286577516`, "You cannot be following 70E if you aren't following 70B", from Bill
+  Concannon on 2026-10-29. It is a link to safetyandhealthmagazine.com "A closer look at NFPA
+  70B". The previous watermark in this ledger (09-21) was `1789480885808`, "Testing after a
+  flood". The 10-29 post is the only message above it. Nothing in this repo shows it was ever
+  captured, and this is the first Idea Capture ledger entry since 09-21.
+- Blocked: the Asana MCP server failed at session start with the same HTTP 410 /
+  CLIENT_HTTP_NOT_IMPLEMENTED error as every run since 11-18. Three reconnect attempts also
+  failed. Under §5 this is transient. No Asana reads or writes were made, so the watermark could
+  not be confirmed against Asana and no task was created. Today is Wednesday, so there was no
+  research pass.
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings. Also
+  check why Idea Capture left no ledger entries between 09-21 and today. It may have been
+  disabled, or it may have run without pushing.
+- Next run should: retry Asana. Check the Unapproved Ideas and Approved Ideas notes for
+  `1793286577516`. If it is absent, capture it as a task (Source: Bill Concannon, with the Teams
+  link and the article URL).
