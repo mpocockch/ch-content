@@ -2622,3 +2622,20 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-03 — Idea Capture, BLOCKED: Asana connector failed to connect
+
+- Did: read PLAYBOOK.md. Read the Teams `Blog Ideas` channel (read-only, one page). Newest
+  message is `1793286577516`, Bill Concannon, 2026-10-29 15:09 UTC, "You cannot be following
+  70E if you aren't following 70B". It links to safetyandhealthmagazine.com's "A closer look
+  at NFPA 70B" article. It sits above the last watermark this ledger recorded (`1789480885808`,
+  09-21 run). No Idea Capture entry since 09-21 mentions capturing it, and no file in this repo
+  references it. So it is **probably uncaptured**, but the Asana watermark could not be checked
+  to confirm. Nothing posted since 10-29. Thursday, so no research pass.
+- Blocked: Asana MCP failed to connect (HTTP 410, CLIENT_HTTP_NOT_IMPLEMENTED). Two reconnect
+  attempts via ToolSearch also failed. Transient per §5, so no task was created. A capture
+  without checking for a duplicate first would risk a second card.
+- Next run should: once Asana connects, search Unapproved/Approved Ideas notes for
+  `1793286577516`. If it is absent, create the task: Source Bill Concannon, subject above, body
+  copied near-verbatim from the Teams message (re-read it with `read_resource` on its
+  message URI to get the full body), plus the Teams webUrl link back.
