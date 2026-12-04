@@ -2649,3 +2649,25 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-04 — Weekly Draft (Friday), BLOCKED: Asana connector failed to connect (19th run in a row)
+
+- Did: read the playbook and this ledger. The Asana MCP server failed at session start with the
+  same error as every run since 11-18 (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Five reconnect
+  attempts over a few minutes also failed. `SearchMcpRegistry` still shows Asana
+  `connected: true, enabledInChat: true` with an empty tool list. Under §5 this is transient. No
+  Asana reads or writes were made.
+- Checked drafts/: there is no unfinished draft. The newest one is still
+  `2026-11-nfpa-99-hospital-electrical-testing`, which was handed off on 11-17.
+- Mail check (M365 worked): no mail containing "blog" and no mail from Bill since 12-03. There
+  are no reviewer questions to answer by email.
+- Not done: no topic was drafted. Asana is the state machine, so Approved Ideas
+  (`1216997967900169`) could not be read and a topic was not guessed. No image, no .docx, no
+  upload, no assignment, no Asana comment and no email were made. This is the third Friday
+  draft lost to the outage (11-20, 11-27 and 12-04).
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). Then fire `Blog: Weekly Draft` manually rather than waiting for
+  12-11. The NFPA 99 card (`1217417678444119`) has been waiting on review for 17 days.
+- Next run should: retry Asana, draft the oldest Approved Ideas card if there is one, and read
+  the NFPA 99 card's comments. The conflict is still open: the prompt says ~18 KB for a .docx
+  and §4 says ~10 KB.
