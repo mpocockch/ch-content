@@ -2649,3 +2649,25 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If there is no genuine reviewer comment and no
   earlier nudge, send one nudge (an Asana comment plus an email). Carry forward the 11-18
   docx-size question (18,536 -> 23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-04 — Blog: Idea Capture, BLOCKED: Asana connector failed to connect
+
+- Did: read the playbook and this ledger. Asana failed at session start with the same HTTP 410
+  / CLIENT_HTTP_NOT_IMPLEMENTED error as every run since 11-18. Two reconnect attempts with
+  backoff also failed. Under §5 this is transient. No Asana reads or writes were made. Read the
+  Teams channel (M365 worked, one page). Newest message: id `1793286577516`, Bill Concannon,
+  2026-10-29, "You cannot be following 70E if you aren't following 70B" (a content idea that
+  links to safetyandhealthmagazine.com/a-closer-look-at-nfpa-70b/). Below it is `1789480885808`
+  ("Testing after a flood"). That was the watermark the 09-21 run recorded, and it is
+  captured as task `1218543513344101`. Nothing else is newer.
+- Not done: did not create a task for `1793286577516`. It may already be captured: no Idea
+  Capture entry has appeared here since 09-21, but Asana worked until 11-18, and the 10-02
+  NFPA 70E/70B/OSHA card (`1218987294592844`) is a related topic. The watermark can't be checked
+  without Asana, so creating a task blind risks a duplicate. Today is Friday, so there is no
+  research pass.
+- Blocked: Asana connector (Idea Capture can't read the watermark or create tasks).
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). This has blocked every Asana stage since 11-18.
+- Next run should: retry Asana. If it connects, search Unapproved and Approved Ideas notes for
+  the Teams id `1793286577516`. If it is absent, capture it as an Unapproved Idea (Source: Bill
+  Concannon, with the Teams webUrl for that id).
