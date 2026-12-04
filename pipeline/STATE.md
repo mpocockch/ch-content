@@ -2671,3 +2671,35 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
 - Next run should: retry Asana, draft the oldest Approved Ideas card if there is one, and read
   the NFPA 99 card's comments. The conflict is still open: the prompt says ~18 KB for a .docx
   and §4 says ~10 KB.
+
+## 2026-12-04 — Review Loop, BLOCKED: Asana connector failed to connect (20th run in a row)
+
+- Did: read the playbook and this ledger. The last Review Loop check was 2026-12-03, and that
+  run was also blocked on Asana. The Asana MCP server failed at session start with the same
+  error (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Four reconnect attempts with backoff also
+  failed. Under §5 this is transient. No Asana reads or writes were made.
+- NEW, SharePoint: `NFPA-99-Hospital-Electrical-Testing-Draft.docx`
+  (`01W45A5EQU6QUSGHKWPNAITMYGYTY74N2N`) now shows `lastModifiedDateTime`
+  2026-12-03T15:59Z. Yesterday's run checked before that time. Someone opened or saved the
+  doc. This run read the doc text and diffed it word by word against `draft.md`. The body text
+  is unchanged, and the only differences are the list numbers that Word's numbering leaves out
+  of the extracted text. The table and the LinkedIn section were read and match too. The
+  connector's text extraction does NOT show Word comments or tracked-change markup, so if a
+  reviewer left comments in the doc, this run cannot see them. The search tool does not say
+  who saved the file (an author filter on "Concannon" returned nothing).
+- Mail check (M365 worked): no mail containing "blog" and no mail from Bill since 12-03. No
+  reviewer feedback or questions arrived by email.
+- Hero image: `hero.jpg` has been in git since 11-17. Nothing new arrived.
+- Stall alert: not sent through the pipeline. The card is about 17 days past handoff, but §8
+  needs the card's section and comment history, and Asana could not be read. The 12-03 save
+  may mean someone is reviewing. The run's push notification to the routine owner flags it.
+- Not done: no revision (no text change to make), no SharePoint save, no Asana comment, no
+  email (nothing to hand off).
+- HUMAN ACTION NEEDED: (1) reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been down since 11-18. (2) If Matt or Bill left
+  feedback as Word comments in the SharePoint doc on 12-03, also put it in an Asana comment
+  or an email to Matt. The pipeline cannot read Word comments.
+- Next run should: retry Asana. If it connects, read the NFPA 99 card's (`1217417678444119`)
+  section and its comments since 2026-11-17. If the SharePoint doc's modified time moves past
+  2026-12-03T15:59Z, diff the text again. Carry forward the docx-size question (18,536 ->
+  23,078 bytes, above the §4 ~10 KB damage threshold).
