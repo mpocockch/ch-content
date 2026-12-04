@@ -2703,3 +2703,26 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If the SharePoint doc's modified time moves past
   2026-12-03T15:59Z, diff the text again. Carry forward the docx-size question (18,536 ->
   23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-04 — Publish, BLOCKED: Asana failed to connect and the Novamira (WordPress) sign-in was refused
+
+- Did: read the playbook and this ledger. Two connectors were down:
+  - **Asana** failed at session start with the same error seen since 11-18 (HTTP 410 /
+    CLIENT_HTTP_NOT_IMPLEMENTED). Several reconnect attempts with backoff also failed. Under §5
+    this is transient.
+  - **novamira-chelectric-com** reconnected with its stored sign-in, and the server
+    **refused** it. The connector needs a human to sign in again. Without it this run could not
+    check WordPress for live posts and could not publish.
+- Not done: Approved Blogs (`1216997967900172`) could not be read, so no card was processed. No
+  WordPress lookup, no upload, no publish, no Asana write and no card move were made. Nothing
+  was published.
+- Repo check (read-only): only the flood post and the NFPA 70E second-person post have
+  `status: published` front matter. Panel schedule, insurance, the 70E/70B/OSHA post and NFPA 99
+  have none. All six draft folders have a `hero.*` file. This ledger has no Publish entry after
+  2026-10-05. If any of those four posts went live by hand since then, the next run's WordPress
+  check has to catch it before it publishes anything.
+- HUMAN ACTION NEEDED: (1) Sign in to the novamira-chelectric-com connector again in claude.ai
+  connector settings. (2) Reconnect the Asana connector there too (disconnect, then reconnect).
+  It has been down since 11-18. Then fire `Blog: Publish` manually, or let it fire tomorrow.
+- Next run should: retry both connectors. If both connect, read Approved Blogs and query
+  WordPress for each card's slug and title before writing anything.
