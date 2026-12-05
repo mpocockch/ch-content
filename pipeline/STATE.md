@@ -2703,3 +2703,29 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If the SharePoint doc's modified time moves past
   2026-12-03T15:59Z, diff the text again. Carry forward the docx-size question (18,536 ->
   23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-05 — Review Loop, BLOCKED: Asana connector failed to connect (21st run in a row)
+
+- Did: read the playbook and this ledger. The last Review Loop check was 2026-12-04, and that
+  run was also blocked on Asana. The Asana MCP server failed at session start with the same
+  error (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Three reconnect attempts with backoff also
+  failed. Under §5 this is transient. No Asana reads or writes were made.
+- SharePoint check (M365 worked): `NFPA-99-Hospital-Electrical-Testing-Draft.docx`
+  (`01W45A5EQU6QUSGHKWPNAITMYGYTY74N2N`) still shows `lastModifiedDateTime`
+  2026-12-03T15:59Z, the same as yesterday's check. No new Word-doc edits.
+- Mail check: no mail from Bill since 12-04. The only "blog" match was a WhatConverts
+  newsletter. No reviewer feedback or questions arrived by email.
+- Hero image: `hero.jpg` has been in git since 11-17. Nothing new arrived.
+- Stall alert: not sent through the pipeline. The card is about 18 days past handoff, but §8
+  needs the card's section and comment history, and Asana could not be read. The run's push
+  notification to the routine owner flags it.
+- Not done: no revision, no SharePoint save, no Asana comment, no email (nothing to hand off).
+- HUMAN ACTION NEEDED: (1) reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been down since 11-18. (2) If feedback was left as Word
+  comments in the SharePoint doc on 12-03, also put it in an Asana comment or an email. The
+  pipeline cannot read Word comments.
+- Next run should: retry Asana. If it connects, read the NFPA 99 card's (`1217417678444119`)
+  section and its comments since 2026-11-17, and nudge once if there is no genuine reviewer
+  comment and no earlier nudge. If the doc's modified time moves past 2026-12-03T15:59Z, diff
+  the text again. Carry forward the docx-size question (18,536 -> 23,078 bytes, above the §4
+  ~10 KB damage threshold).
