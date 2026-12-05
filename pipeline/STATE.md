@@ -2729,3 +2729,28 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   comment and no earlier nudge. If the doc's modified time moves past 2026-12-03T15:59Z, diff
   the text again. Carry forward the docx-size question (18,536 -> 23,078 bytes, above the §4
   ~10 KB damage threshold).
+
+## 2026-12-05 — Publish, BLOCKED: Asana failed to connect AND Novamira needs sign-in
+
+- Did: read the playbook and this ledger. Before this, the last Publish entry here is from
+  2026-10-05. The Asana MCP server failed at session start with the same error as the Review
+  Loop runs (HTTP 410 / CLIENT_HTTP_NOT_IMPLEMENTED). Three reconnect attempts with backoff
+  also failed. Under §5 this is transient.
+- NEW blocker: `novamira-chelectric-com` reconnected with its stored sign-in and **the sign-in
+  was refused**. The WordPress connector needs a human to sign in again. Even with Asana back,
+  this run could not have checked WordPress for live slugs or published anything.
+- Not done: Approved Blogs was not read, so no card was checked. No WordPress query, no
+  upload, no publish, no Asana comment or description update, no card move, no draft
+  front-matter change. Nothing was published.
+- Repo picture (read from git only, NOT the card stage): two drafts are `status: published`
+  (flood, NFPA 70E second-person). Four drafts have a hero image and are not marked published:
+  panel-schedule-compliance, insurance-electrical-testing (`hero.jpg` + `hero-v2.jpg`, so a
+  human must say which one ships), nfpa-70e-70b-osha-general-duty-clause and
+  nfpa-99-hospital-electrical-testing. Whether any of these is in Approved Blogs is unknown.
+- HUMAN ACTION NEEDED: (1) reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been down since 11-18. (2) Sign in to the
+  novamira-chelectric-com connector again in claude.ai connector settings.
+- Next run should: retry both. If Asana connects, list Approved Blogs
+  (`1216997967900172`), skip chores, and for each blog card check WordPress for the slug and
+  title BEFORE any write. For the insurance post, do not pick between `hero.jpg` and
+  `hero-v2.jpg` without a human saying which one.
