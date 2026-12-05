@@ -2703,3 +2703,24 @@ Keep entries short. The Asana card carries the detail; this file carries the seq
   section and its comments since 2026-11-17. If the SharePoint doc's modified time moves past
   2026-12-03T15:59Z, diff the text again. Carry forward the docx-size question (18,536 ->
   23,078 bytes, above the §4 ~10 KB damage threshold).
+
+## 2026-12-05 — Idea Capture, BLOCKED: Asana connector failed to connect (21st run in a row)
+
+- Did: read the playbook and this ledger. Read the Teams `Blog Ideas` channel (M365 worked).
+  The newest message is `1793286577516` (Bill Concannon, 2026-10-29, "You cannot be following
+  70E if you aren't following 70B", which links a Safety+Health article on NFPA 70B). The next
+  newest is `1789480885808` ("Testing after a flood"), the watermark the 09-21 run recorded.
+  Nothing has been posted since 10-29.
+- Probably new: `1793286577516`. This ledger has no record of it being captured. The existing
+  70E/70B/OSHA GDC card (`1218987294592844`) was promoted 10-01, before this message, so it is
+  a different card. This run could not confirm it because the watermark is on Asana.
+- Blocked: the Asana MCP server failed at session start (HTTP 410 /
+  CLIENT_HTTP_NOT_IMPLEMENTED), and two reconnect attempts also failed. Under §5 this is
+  transient. No Asana reads or writes were made. Not Monday, so no research pass.
+- Note: this is the first Idea Capture entry since 2026-09-21. Either the routine stopped
+  firing or its runs did not push. Check the routine at claude.ai/code/routines.
+- HUMAN ACTION NEEDED: reconnect the Asana connector in claude.ai connector settings
+  (disconnect, then reconnect). It has been down since 11-18.
+- Next run should: retry Asana. If it connects, read the watermark from Unapproved/Approved
+  Ideas notes. If `1793286577516` is not there, capture it to Unapproved Ideas with Source:
+  Bill Concannon.
